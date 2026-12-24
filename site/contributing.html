@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How to contribute a package recipe to PUR.">
+  <meta name="theme-color" content="#070606">
+  <title>Contribute — PUR</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script defer src="assets/app.js"></script>
+</head>
+<body data-page="static">
+  <div class="page-frame">
+    <header class="site-header">
+      <a class="brand" href="index.html"><span class="brand-mark">%</span><span>PUR <small>COMMUNITY REPOSITORY</small></span></a>
+      <nav class="site-nav" aria-label="Main navigation"><a href="packages.html">Packages</a><a class="active" href="contributing.html">Contribute</a><a href="docs.html">Docs</a><a href="about.html">About</a></nav>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle color theme">◐ <span>Theme</span></button>
+    </header>
+    <main class="content-page">
+      <div class="page-kicker"><span>COMMUNITY</span><span>02 / CONTRIBUTING</span></div>
+      <h1 class="page-title">Good packages<br><em>start upstream.</em></h1>
+      <p class="page-lede">PUR contributions are source recipes. Every package should be traceable to an upstream project, have a verifiable source archive, and be understandable by the next maintainer.</p>
+      <section class="steps-list">
+        <article><span class="step-number">01</span><div><h2>Prepare the recipe</h2><p>Copy the maintained template into packages/your-package/. Fill in pur.toml with its exact upstream version, license, supported architectures, dependencies, HTTPS source URL and SHA-256 checksum.</p></div></article>
+        <article><span class="step-number">02</span><div><h2>Make the build explicit</h2><p>Write a non-interactive build.sh. It receives the extracted upstream source in PUR_SOURCE_DIR and must create the declared .deb in PUR_OUTPUT_DIR. Keep network downloads outside the actual build phase.</p></div></article>
+        <article><span class="step-number">03</span><div><h2>Validate and test</h2><p>Run the validator, verify the source digest, and test the build in a disposable unprivileged environment with bubblewrap. PUR never falls back to running the script directly.</p></div></article>
+        <article><span class="step-number">04</span><div><h2>Submit for review</h2><p>Open a Pull Request with upstream provenance, license details, test output and known limitations. CI checks the metadata but does not execute your build script.</p></div></article>
+        <article><span class="step-number">05</span><div><h2>Maintainer approval</h2><p>After review, maintainers can mark the recipe active and register the exact version in the separate approval file. CI passing alone never publishes a package.</p></div></article>
+      </section>
+      <section class="command-panel">
+        <div class="eyebrow">LOCAL CHECKS / PYTHON 3.11+</div>
+        <pre><code>python3 tools/pur.py validate your-package
+python3 tools/pur.py source-verify your-package
+python3 -m unittest discover -s tests -v
+python3 tools/pur.py build your-package</code></pre>
+        <a class="text-link" href="https://github.com/irahax/Percent-User-Repo/blob/main/CONTRIBUTING.md">Full contribution policy ↗</a>
+      </section>
+      <p class="warning-copy">Do not submit prebuilt .deb files, copied binaries, secrets, or changes to the approval registry. A recipe is executable code; review it before running it.</p>
+    </main>
+    <footer class="site-footer"><a class="footer-brand" href="index.html">PUR<span> / </span>PERCENT LINUX</a><span>Patience is a virtue.</span><a href="https://github.com/irahax/Percent-User-Repo">GitHub ↗</a></footer>
+  </div>
+</body>
+</html>

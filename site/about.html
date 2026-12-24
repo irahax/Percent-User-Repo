@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="About PUR and its place in the Percent Linux ecosystem.">
+  <meta name="theme-color" content="#070606">
+  <title>About — PUR</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script defer src="assets/app.js"></script>
+</head>
+<body data-page="static">
+  <div class="page-frame">
+    <header class="site-header">
+      <a class="brand" href="index.html"><span class="brand-mark">%</span><span>PUR <small>COMMUNITY REPOSITORY</small></span></a>
+      <nav class="site-nav" aria-label="Main navigation"><a href="packages.html">Packages</a><a href="contributing.html">Contribute</a><a href="docs.html">Docs</a><a class="active" href="about.html">About</a></nav>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle color theme">◐ <span>Theme</span></button>
+    </header>
+    <main class="content-page">
+      <div class="page-kicker"><span>THE PROJECT</span><span>04 / ABOUT PUR</span></div>
+      <h1 class="page-title">A community layer<br><em>with clear edges.</em></h1>
+      <p class="page-lede">PUR — Percent User Repository — gives the Percent Linux community a place to maintain package recipes without blending community code into the official binary distribution.</p>
+      <section class="about-table">
+        <div><span>OFFICIAL PERCENT REPOSITORIES</span><h2>Signed binaries</h2><p>Distribution-maintained package archives, release metadata and signing keys. PUR does not manage this trust domain.</p></div>
+        <div><span>PUR</span><h2>Community recipes</h2><p>Upstream references, checksums, build scripts, review records and a generated discovery index. No package binary hosting is implemented.</p></div>
+        <div><span>AQUA</span><h2>APT / DPKG frontend</h2><p>Aqua currently operates as the Go-based command-line frontend for native Debian package tools. PUR does not add commands to Aqua.</p></div>
+      </section>
+      <section class="split-section about-note"><div><p class="eyebrow">PROJECT PRINCIPLE</p><h2>Keep trust<br><em>deliberate.</em></h2></div><div class="split-copy"><p>Community convenience should not weaken official package authentication. Recipe review, sandboxed builds, artifact inspection and native package installation remain explicit stages.</p><p class="quiet-note">PUR is an early-stage project. There are no approved community packages yet.</p></div></section>
+    </main>
+    <footer class="site-footer"><a class="footer-brand" href="index.html">PUR<span> / </span>PERCENT LINUX</a><span>Patience is a virtue.</span><a href="https://github.com/irahax/Percent-User-Repo">GitHub ↗</a></footer>
+  </div>
+</body>
+</html>
