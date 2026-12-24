@@ -1,5 +1,7 @@
+import io
 import json
 import sys
+import tarfile
 import tempfile
 import unittest
 from pathlib import Path
@@ -160,6 +162,23 @@ class RecipeValidationTests(unittest.TestCase):
         (package / "pur.toml").write_text(text)
         data = pur.load_recipe(package)
         self.assertTrue(any("build.script may contain only" in item for item in pur.validate_recipe(data, package)))
+
+    def test_build_script_bash_syntax_is_checked_without_execution(self) -> None:
+        package = fixture_package(self.root)
+        (package / "build.sh").write_text("#!/usr/bin/env bash\nif then\n")
+        data = pur.load_recipe(package)
+        self.assertTrue(any("invalid Bash syntax" in item for item in pur.validate_recipe(data, package)))
+
+    def test_tar_path_traversal_is_rejected(self) -> None:
+        archive = self.root / "unsafe.tar"
+        with tarfile.open(archive, "w") as handle:
+            member = tarfile.TarInfo("../outside.txt")
+            member.size = 0
+            handle.addfile(member, io.BytesIO())
+        destination = self.root / "extract"
+        with self.assertRaises(pur.PurError):
+            pur.safe_extract_tar(archive, destination)
+        self.assertFalse((self.root / "outside.txt").exists())
 
     def test_index_writer_creates_valid_repository_and_site_indexes(self) -> None:
         repository_index = pur.write_index(self.root)

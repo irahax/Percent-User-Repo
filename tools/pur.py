@@ -143,8 +143,19 @@ def validate_recipe(data: dict[str, Any], package_dir: Path) -> list[str]:
                 script_path = _safe_child(package_dir, script)
                 if not script_path.is_file() or script_path.is_symlink():
                     errors.append("build.script must point to a regular file inside the package directory")
-            except PurError as exc:
-                errors.append(str(exc))
+                else:
+                    bash = shutil.which("bash")
+                    if not bash:
+                        errors.append("bash is required to validate the build recipe syntax")
+                    else:
+                        syntax = subprocess.run([bash, "-n", str(script_path)],
+                                                capture_output=True, text=True, check=False, timeout=15)
+                        if syntax.returncode:
+                            detail = syntax.stderr.strip().splitlines()
+                            errors.append("build.script has invalid Bash syntax" +
+                                          (": " + detail[-1] if detail else ""))
+            except (PurError, subprocess.TimeoutExpired) as exc:
+                errors.append(str(exc) if isinstance(exc, PurError) else "build.script syntax check timed out")
         artifact = build.get("artifact")
         if (not isinstance(artifact, str) or Path(artifact).name != artifact
                 or not artifact.endswith(".deb")
@@ -431,6 +442,11 @@ def safe_extract_tar(archive: Path, destination: Path) -> None:
                 with source, target.open("xb") as output:
                     shutil.copyfileobj(source, output, length=1024 * 1024)
                 target.chmod(member.mode & 0o755)
+                os.utime(target, (0, 0))
+            directories = [item for item in destination.rglob("*") if item.is_dir()]
+            for directory in sorted(directories, key=lambda item: len(item.parts), reverse=True):
+                os.utime(directory, (0, 0))
+            os.utime(destination, (0, 0))
     except PurError:
         raise
     except (OSError, tarfile.TarError) as exc:
@@ -453,6 +469,7 @@ def _sandbox_command(work: Path, recipe: dict[str, Any], architecture: str) -> l
         if os.path.isfile(host_file):
             command += ["--ro-bind", host_file, host_file]
     if os.path.isdir("/etc/ssl/certs"):
+        command += ["--dir", "/etc/ssl"]
         command += ["--ro-bind", "/etc/ssl/certs", "/etc/ssl/certs"]
     command += [
         "--dev", "/dev", "--proc", "/proc", "--tmpfs", "/tmp",
@@ -495,7 +512,7 @@ def _build_once(package_dir: Path, recipe: dict[str, Any], archive: Path,
     for dependency_name, dependency_path in (dependency_artifacts or {}).items():
         shutil.copy2(dependency_path, dependency_dir / (dependency_name + ".deb"))
     command = _sandbox_command(work, recipe, architecture)
-    result = subprocess.run(command, cwd=parent, check=False)
+    result = subprocess.run(command, cwd=parent, stdin=subprocess.DEVNULL, check=False)
     if result.returncode:
         raise PurError(f"sandboxed build failed with exit status {result.returncode}")
     artifact = output / recipe["build"]["artifact"]
@@ -632,6 +649,7 @@ def build_package(name: str, root: Path = ROOT, repeat: bool = False) -> Path:
                 info["reproducibility_check"] = "passed" if first_digest == second_digest else "failed"
                 info["second_artifact_sha256"] = second_digest
                 if first_digest != second_digest:
+                    package_output.unlink(missing_ok=True)
                     raise PurError(f"reproducibility check failed: first {first_digest}, second {second_digest}")
             (destination / (recipe["build"]["artifact"] + ".build-info.json")).write_text(
                 json.dumps(info, indent=2) + "\n", encoding="utf-8"
