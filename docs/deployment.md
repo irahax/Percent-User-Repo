@@ -9,7 +9,7 @@ python3 tools/pur.py site-build
 python3 -m http.server 8000 --directory site
 ~~~
 
-The site-build command creates site/data/index.json from validated recipes and the maintainer approval registry. The generated file is ignored by Git.
+The site-build command creates repository/index.json and site/data/index.json from validated recipes and the maintainer approval registry. The website copy is included in the Pages artifact; the generated outputs are not source-of-truth files and should not be edited by hand.
 
 ## GitHub Pages
 

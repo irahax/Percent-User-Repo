@@ -62,9 +62,10 @@ For the build command, see [Building a package](docs/building.md). It requires b
 2. Edit pur.toml with real upstream metadata and a verified SHA-256 checksum.
 3. Implement build.sh so it creates the declared .deb in the PUR output directory.
 4. Run python3 tools/pur.py validate <package-name>.
-5. Run python3 tools/pur.py source-verify <package-name>.
-6. Test the build locally with python3 tools/pur.py build <package-name>.
-7. Open a Pull Request using the package submission template.
+5. Inspect the dependency-first order with python3 tools/pur.py build-order <package-name>.
+6. Run python3 tools/pur.py source-verify <package-name>.
+7. Test the build locally with python3 tools/pur.py build <package-name>.
+8. Open a Pull Request using the package submission template.
 
 A contribution starts in testing state. Maintainers review its source, license, build script, dependency declarations and test results. Approval is a separate maintainer action; see [the lifecycle](docs/package-lifecycle.md).
 

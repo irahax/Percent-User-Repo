@@ -153,6 +153,24 @@ class RecipeValidationTests(unittest.TestCase):
         _, errors = pur.validate_repository(self.root)
         self.assertTrue(any("cannot depend on itself" in item for item in errors))
 
+    def test_build_script_path_with_spaces_is_rejected(self) -> None:
+        package = fixture_package(self.root)
+        (package / "build.sh").rename(package / "build script.sh")
+        text = (package / "pur.toml").read_text().replace('script = "build.sh"', 'script = "build script.sh"')
+        (package / "pur.toml").write_text(text)
+        data = pur.load_recipe(package)
+        self.assertTrue(any("build.script may contain only" in item for item in pur.validate_recipe(data, package)))
+
+    def test_index_writer_creates_valid_repository_and_site_indexes(self) -> None:
+        repository_index = pur.write_index(self.root)
+        site_index = self.root / "site" / "data" / "index.json"
+        pur.write_index(self.root, site_index)
+        self.assertTrue(repository_index.is_file())
+        self.assertTrue(site_index.is_file())
+        generated = json.loads(repository_index.read_text())
+        self.assertEqual(generated["schema_version"], 1)
+        self.assertEqual(generated["package_count"], 0)
+
 
 if __name__ == "__main__":
     unittest.main()

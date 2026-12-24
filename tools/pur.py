@@ -137,6 +137,8 @@ def validate_recipe(data: dict[str, Any], package_dir: Path) -> list[str]:
         if not isinstance(script, str):
             errors.append("build.script must be a relative file path")
         else:
+            if not re.fullmatch(r"[A-Za-z0-9._/-]+", script):
+                errors.append("build.script may contain only letters, digits, dot, underscore, slash and hyphen")
             try:
                 script_path = _safe_child(package_dir, script)
                 if not script_path.is_file() or script_path.is_symlink():
@@ -704,6 +706,14 @@ def command_build_order(args: argparse.Namespace) -> int:
     return 0
 
 
+def command_site_build(_: argparse.Namespace) -> int:
+    repository_index = write_index(ROOT)
+    site_index = write_index(ROOT, ROOT / "site" / "data" / "index.json")
+    print(f"Wrote {repository_index}")
+    print(f"Wrote {site_index}")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="pur", description="Percent User Repository tooling")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -718,8 +728,8 @@ def build_parser() -> argparse.ArgumentParser:
     index = commands.add_parser("index", help="generate the approved package discovery index")
     index.add_argument("--output", type=Path, default=ROOT / "repository" / "index.json")
     index.set_defaults(handler=lambda args: (print(f"Wrote {write_index(ROOT, args.output)}"), 0)[1])
-    site = commands.add_parser("site-build", help="generate the index copy consumed by the static website")
-    site.set_defaults(handler=lambda args: (print(f"Wrote {write_index(ROOT, ROOT / 'site' / 'data' / 'index.json')}"), 0)[1])
+    site = commands.add_parser("site-build", help="generate repository and website package indexes")
+    site.set_defaults(handler=command_site_build)
     verify = commands.add_parser("source-verify", help="download and verify the declared source archive")
     verify.add_argument("name")
     verify.set_defaults(handler=command_source_verify)
