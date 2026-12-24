@@ -1,0 +1,23 @@
+name: Package removal request
+description: Report an abandoned, unsafe or unsuitable PUR package.
+title: "[Removal]: "
+labels: ["package maintenance"]
+body:
+  - type: input
+    id: package
+    attributes:
+      label: Package name
+    validations:
+      required: true
+  - type: textarea
+    id: reason
+    attributes:
+      label: Reason for removal or deprecation
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Known reverse-dependency or user impact
+    validations:
+      required: false

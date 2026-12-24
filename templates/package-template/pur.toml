@@ -1,0 +1,24 @@
+schema_version = 1
+name = "replace-me"
+version = "1.0.0"
+description = "Replace this description with a concise package summary."
+maintainer = "Your Name <you@example.org>"
+homepage = "https://example.invalid/project"
+license = "REPLACE_WITH_UPSTREAM_LICENSE"
+category = "utilities"
+architectures = ["all"]
+status = "testing"
+
+[source]
+url = "https://example.invalid/source-1.0.0.tar.gz"
+sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
+
+[build]
+script = "build.sh"
+artifact = "replace-me_1.0.0_all.deb"
+
+[dependencies]
+runtime = []
+optional = []
+build = ["dpkg-dev"]
+pur = []

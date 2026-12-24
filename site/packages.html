@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore approved community package recipes in the Percent User Repository.">
+  <meta name="theme-color" content="#070606">
+  <title>Packages — PUR</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script defer src="assets/app.js"></script>
+</head>
+<body data-page="packages">
+  <div class="page-frame">
+    <header class="site-header">
+      <a class="brand" href="index.html"><span class="brand-mark">%</span><span>PUR <small>COMMUNITY REPOSITORY</small></span></a>
+      <nav class="site-nav" aria-label="Main navigation"><a class="active" href="packages.html">Packages</a><a href="contributing.html">Contribute</a><a href="docs.html">Docs</a><a href="about.html">About</a></nav>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle color theme">◐ <span>Theme</span></button>
+    </header>
+    <main class="content-page">
+      <div class="page-kicker"><span>CATALOGUE</span><span>01 / PACKAGE EXPLORER</span></div>
+      <h1 class="page-title">The package<br><em>index.</em></h1>
+      <p class="page-lede">Search the recipes that have passed maintainer review. Submitted and unapproved recipes are intentionally not listed here.</p>
+      <section class="explorer" aria-label="Package filters">
+        <label class="filter-search"><span>SEARCH</span><input id="package-query" type="search" placeholder="Name, description, maintainer…" autocomplete="off"></label>
+        <label><span>CATEGORY</span><select id="category-filter"><option value="">All categories</option></select></label>
+        <label><span>ARCHITECTURE</span><select id="architecture-filter"><option value="">All architectures</option><option>all</option><option>amd64</option><option>arm64</option><option>armhf</option><option>i386</option><option>riscv64</option></select></label>
+        <label><span>SORT</span><select id="sort-filter"><option value="recent">Recently approved</option><option value="name">Name A–Z</option><option value="version">Version</option></select></label>
+      </section>
+      <div class="results-bar"><span id="results-count" role="status">Loading index…</span><span>APPROVED RECIPES ONLY</span></div>
+      <div class="package-list explorer-list" id="package-results" aria-live="polite"><p class="empty-state">Loading package data…</p></div>
+      <div class="pagination"><button id="previous-page" type="button" disabled>← Previous</button><span id="page-label">Page 1</span><button id="next-page" type="button" disabled>Next →</button></div>
+      <p class="index-note">Package entries are generated from repository metadata. PUR does not distribute installable binaries.</p>
+    </main>
+    <footer class="site-footer"><a class="footer-brand" href="index.html">PUR<span> / </span>PERCENT LINUX</a><span>Patience is a virtue.</span><a href="https://github.com/irahax/Percent-User-Repo">GitHub ↗</a></footer>
+  </div>
+</body>
+</html>

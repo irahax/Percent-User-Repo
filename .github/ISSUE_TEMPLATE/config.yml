@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: PUR documentation
+    url: https://github.com/irahax/Percent-User-Repo/tree/main/docs
+    about: Read the package format, contribution guide and security model.

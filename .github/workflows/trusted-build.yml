@@ -1,0 +1,55 @@
+name: Manual sandboxed package build
+
+on:
+  workflow_dispatch:
+    inputs:
+      package:
+        description: Recipe name already reviewed on the default branch
+        required: true
+        type: string
+      repeat:
+        description: Build twice and compare artifact hashes
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the default branch
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install sandbox and Debian build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes bubblewrap dpkg-dev
+      - name: Validate selected recipe
+        env:
+          PUR_PACKAGE: ${{ inputs.package }}
+        run: python tools/pur.py validate "$PUR_PACKAGE"
+      - name: Build and verify reproducibility
+        if: ${{ inputs.repeat }}
+        env:
+          PUR_PACKAGE: ${{ inputs.package }}
+        run: python tools/pur.py build "$PUR_PACKAGE" --repeat
+      - name: Build package
+        if: ${{ !inputs.repeat }}
+        env:
+          PUR_PACKAGE: ${{ inputs.package }}
+        run: python tools/pur.py build "$PUR_PACKAGE"
+      - name: Upload artifact for maintainer inspection
+        uses: actions/upload-artifact@v4
+        with:
+          name: pur-${{ inputs.package }}-build
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7

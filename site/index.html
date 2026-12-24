@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="PUR — community package recipes for Percent Linux. Browse reviewed source packages and learn how to contribute.">
+  <meta name="theme-color" content="#070606">
+  <title>PUR — Percent User Repository</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script defer src="assets/app.js"></script>
+</head>
+<body data-page="home">
+  <div class="page-frame">
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="PUR home"><span class="brand-mark">%</span><span>PUR <small>COMMUNITY REPOSITORY</small></span></a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="packages.html">Packages</a><a href="contributing.html">Contribute</a><a href="docs.html">Docs</a><a href="about.html">About</a>
+      </nav>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle color theme">◐ <span>Theme</span></button>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="eyebrow"><span class="eyebrow-rule"></span> PERCENT LINUX / COMMUNITY RECIPES <span class="eyebrow-index">01 — 04</span></div>
+        <h1>Packages,<br><em>by the community.</em></h1>
+        <p class="hero-copy">A home for source-based package recipes, reviewed with care and built apart from the official Percent repositories.</p>
+        <form class="search-form" id="home-search">
+          <label class="sr-only" for="home-query">Search package names and descriptions</label>
+          <input id="home-query" name="q" type="search" placeholder="Find a package or tool…" autocomplete="off">
+          <button type="submit">Search repository <span aria-hidden="true">↗</span></button>
+        </form>
+        <p class="quiet-note" id="home-status" role="status">Loading the generated package index…</p>
+        <div class="hero-meta"><span>01 / SOURCE RECIPES</span><span>02 / HUMAN REVIEW</span><span>03 / ISOLATED BUILDS</span></div>
+      </section>
+
+      <section class="section-block">
+        <div class="section-heading"><div><p class="eyebrow">01 / DISCOVERY</p><h2>Recently approved</h2></div><a class="text-link" href="packages.html">Explore all packages ↗</a></div>
+        <div class="package-list" id="recent-packages" aria-live="polite"><p class="empty-state">Reading repository index…</p></div>
+      </section>
+
+      <section class="section-block category-section">
+        <div class="section-heading"><div><p class="eyebrow">02 / CATALOGUE</p><h2>Browse by category</h2></div><span class="quiet-note">Categories come from approved recipe metadata.</span></div>
+        <div class="category-list" id="home-categories"><p class="empty-state">Categories appear when packages are approved.</p></div>
+      </section>
+
+      <section class="split-section">
+        <div><p class="eyebrow">03 / THE MODEL</p><h2>Recipes first.<br><em>Trust by review.</em></h2></div>
+        <div class="split-copy">
+          <p>PUR is not an APT mirror. It stores source recipes and review records. Build artifacts remain separate from the official Percent Linux package repositories.</p>
+          <a class="text-link" href="docs.html">Understand the architecture ↗</a>
+        </div>
+      </section>
+
+      <section class="cta-strip">
+        <div><p class="eyebrow">04 / COMMUNITY</p><h2>Bring something useful.</h2><p>Package an upstream project, verify its source, and submit a recipe for review.</p></div>
+        <a class="button-link" href="contributing.html">Read contribution guide <span>↗</span></a>
+      </section>
+    </main>
+
+    <footer class="site-footer"><a class="footer-brand" href="index.html">PUR<span> / </span>PERCENT LINUX</a><span>Patience is a virtue.</span><a href="https://github.com/irahax/Percent-User-Repo">GitHub ↗</a></footer>
+  </div>
+</body>
+</html>
