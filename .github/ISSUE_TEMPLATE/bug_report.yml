@@ -1,0 +1,38 @@
+name: Bug report
+description: Report a problem with PUR metadata or documentation.
+title: "[Bug]: "
+body:
+  - type: markdown
+    attributes:
+      value: "PUR is under development. Do not include credentials, private keys, or personal data."
+  - type: input
+    id: location
+    attributes:
+      label: Affected file or location
+    validations:
+      required: true
+  - type: input
+    id: revision
+    attributes:
+      label: Commit or revision
+    validations:
+      required: false
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: Explain what is incorrect or unclear.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior or content
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      validations:
+        required: false
