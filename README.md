@@ -1,34 +1,55 @@
-# PUR
+# Percent User Repository (PUR)
 
-**PUR is the community package-recipe project for Percent Linux.**
+**PUR is the community recipe repository for Percent Linux.**
 
-It is intended to provide a place for community-maintained package recipes, separate from the distribution's official package repositories.
+PUR stores reviewed build recipes and upstream source metadata. It is separate
+from Percent's official binary repositories and does not become a trusted
+binary source merely because a recipe is present here.
 
-## Project status
+## Status
 
-PUR is in its early design stage. The stable recipe format, package review process, source verification rules, and integration with Aqua are not published yet.
+The first recipe metadata format (v1), JSON schema, local validator, and GitHub
+Actions validation workflow are now present. There are not yet published
+package recipes, sandboxed build workers, signed binary artifacts, or a
+production installation endpoint.
 
-**There is no supported package submission or installation workflow at this time.** Do not treat this repository as an official binary repository or add it as a production package source.
+## Repository layout
 
-## Design direction
+- `schema/recipe.schema.json`: machine-readable recipe metadata schema.
+- `docs/RECIPE-FORMAT.md`: recipe format, source integrity, and build boundary.
+- `scripts/validate-recipes.py`: metadata/path validator; never executes recipes.
+- `packages/<name>/recipe.json`: package metadata.
+- `packages/<name>/<build-script>`: untrusted build instructions referenced by metadata.
 
-The project is being designed around:
+## Security model
 
-- Clear package metadata and upstream source information.
-- Explicit licenses and dependencies.
-- Verifiable source archives and build inputs.
-- Reviewable recipe changes and a transparent contribution history.
-- A clear separation between community recipes and official distribution packages.
+Every source archive must be HTTPS and pinned by SHA-256. A checksum detects
+unexpected source changes; it does not independently prove who published the
+archive. Recipe build scripts are untrusted code and must only run in a
+disposable, restricted build environment. CI validates metadata only and never
+executes community build scripts.
 
-These are design goals, not a claim that the full workflow is implemented.
+PUR recipes are not binary packages. Aqua must not install a recipe directly
+as if it were a signed repository artifact. A future build and publication
+pipeline must produce reviewed, reproducible where feasible, signed binaries
+before any installation integration is enabled.
+
+## Validate locally
+
+```sh
+python3 scripts/validate-recipes.py
+```
+
+Pull requests and pushes to `main` run the same metadata validator through
+GitHub Actions.
 
 ## Related projects
 
-- [Percent Linux](https://github.com/irahax/percent-linux) — the distribution project.
-- [Aqua](https://github.com/irahax/Aqua) — package-management tooling.
+- [Percent Linux](https://github.com/irahax/percent-linux)
+- [Aqua](https://github.com/irahax/Aqua)
 
 ## Contributing
 
-For now, use [issues](https://github.com/irahax/Percent-User-Repo/issues) to discuss the recipe format, metadata, trust model, and repository workflow. Read [CONTRIBUTING.md](CONTRIBUTING.md) before proposing changes.
-
-PUR will publish package submission instructions once its format and review process are ready.
+Read [CONTRIBUTING.md](CONTRIBUTING.md) and [the recipe format](docs/RECIPE-FORMAT.md)
+before proposing a recipe. The validator does not replace human review of
+licenses, upstream provenance, build behavior, or security implications.
