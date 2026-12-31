@@ -50,7 +50,8 @@ def validate_recipe(path: Path, seen: set[str]) -> bool:
     if missing:
         error("missing fields: " + ", ".join(missing))
 
-    if data.get("schema_version") != 1:
+    # bool is a subclass of int in Python, so use an exact type check here.
+    if type(data.get("schema_version")) is not int or data["schema_version"] != 1:
         error("schema_version must be integer 1")
 
     name = data.get("name")
@@ -77,7 +78,8 @@ def validate_recipe(path: Path, seen: set[str]) -> bool:
     else:
         if not valid_https(source.get("url")):
             error("source.url must be an HTTPS URL")
-        if not isinstance(source.get("sha256"), str) or not SHA256_RE.fullmatch(source["sha256"]):
+        checksum = source.get("sha256")
+        if not isinstance(checksum, str) or not SHA256_RE.fullmatch(checksum):
             error("source.sha256 must contain exactly 64 hexadecimal characters")
 
     build = data.get("build")
@@ -109,8 +111,12 @@ def validate_recipe(path: Path, seen: set[str]) -> bool:
                 error(f"dependencies.{group} contains duplicates")
 
     arches = data.get("architectures", [])
-    if not isinstance(arches, list) or any(item not in ALLOWED_ARCHES for item in arches):
+    if not isinstance(arches, list):
+        error("architectures must be an array of supported architecture names")
+    elif any(not isinstance(item, str) or item not in ALLOWED_ARCHES for item in arches):
         error("architectures contains an unsupported architecture")
+    elif len(arches) != len(set(arches)):
+        error("architectures contains duplicate entries")
 
     return ok
 

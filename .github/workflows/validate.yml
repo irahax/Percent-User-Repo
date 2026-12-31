@@ -13,5 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Test recipe validator
+        run: python3 -m unittest discover -s tests -v
       - name: Validate recipe metadata
         run: python3 scripts/validate-recipes.py
